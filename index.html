@@ -96,19 +96,6 @@ button.wide {width: 100%;background: var(--greenbg);color: var(--green);border: 
 .quote {background: var(--card);border: 1px solid var(--line);border-left: 4px solid var(--green);border-radius: 20px;padding: 16px;margin-top: 16px;}
 .quote p {margin: 0 0 12px;font-size: 15px;line-height: 1.55;color: rgba(255,255,255,.85);}
 .quote p:last-child {margin-bottom: 0;font-weight: 700;color: #fff;}
-.rt-sec {font-size: 12px;font-weight: 700;color: var(--mut);letter-spacing: 1px;text-transform: uppercase;margin: 14px 0 4px 2px;}
-.rt-sec:first-child {margin-top: 0;}
-.rt-row {display: flex;align-items: center;gap: 12px;padding: 11px 0;border-bottom: 1px solid var(--line);}
-.rt-row:last-child {border-bottom: 0;}
-.rt-ic {width: 44px;height: 44px;border-radius: 50%;display: flex;align-items: center;justify-content: center;font-size: 20px;font-weight: 800;flex: none;background: var(--card2);}
-.rt-ic .fl {display: inline-block;transform-origin: 20% 50%;animation: wave 2.2s ease-in-out infinite;}
-@keyframes wave {0%,100% {transform: skewY(0) scaleX(1) rotate(0)}25% {transform: skewY(-9deg) scaleX(.92) rotate(-3deg)}50% {transform: skewY(0) scaleX(1.04) rotate(0)}75% {transform: skewY(9deg) scaleX(.92) rotate(3deg)}}
-@media (prefers-reduced-motion: reduce) {.rt-ic .fl {animation: none}}
-.rt-mid {flex: 1;min-width: 0;}
-.rt-mid b {display: block;font-size: 16px;}
-.rt-mid span {display: block;font-size: 13px;color: var(--mut);margin-top: 2px;}
-.rt-v {text-align: right;font-size: 16px;font-weight: 700;white-space: nowrap;font-variant-numeric: tabular-nums;}
-.rt-v i {display: block;font-style: normal;font-size: 13px;color: var(--green);margin-top: 2px;}
 .made {display: flex;align-items: center;gap: 10px;margin-top: 14px;padding-left: 12px;border-left: 3px solid var(--green);color: var(--mut);font-weight: 600;font-size: 14px;}
 .made .mascot {width: 32px;height: 24px;flex: none;}
 .dev {display: flex;align-items: center;gap: 14px;margin-top: 14px;padding: 16px;border-radius: 24px;border: 1px solid #2f5a3d;background: linear-gradient(135deg, #2a4a35 0%, var(--card) 70%);}
@@ -120,7 +107,6 @@ button.wide {width: 100%;background: var(--greenbg);color: var(--green);border: 
 .step .num {width: 28px;height: 28px;border-radius: 50%;background: var(--greenbg);color: var(--green);font-weight: 800;font-size: 14px;display: flex;align-items: center;justify-content: center;flex: none;}
 .step b {display: block;font-size: 15px;color: #fff;margin-bottom: 2px;}
 .step span {font-size: 14px;line-height: 1.45;color: rgba(255,255,255,.75);}
-.lifebig {font-size: 22px;font-weight: 800;color: var(--green);margin-top: 8px;min-height: 28px;}
 .tab {display: none;}
 .tab.active {display: block;}
 .nav {position: fixed;left: 14px;right: 14px;bottom: calc(12px + env(safe-area-inset-bottom));background: rgba(28,28,30,.92);-webkit-backdrop-filter: blur(20px);backdrop-filter: blur(20px);border: 1px solid var(--line);border-radius: 32px;display: flex;padding: 6px;z-index: 50;}
@@ -177,10 +163,6 @@ button.wide {width: 100%;background: var(--greenbg);color: var(--green);border: 
 
 <div class="tab" id="tab-fin">
 <div class="card">
-<p class="arch-title" id="rateTitle"></p>
-<div id="rates"></div>
-</div>
-<div class="card">
 <div class="month" id="month" style="margin-top:0"></div>
 <div class="total" id="total"></div>
 </div>
@@ -209,24 +191,6 @@ button.wide {width: 100%;background: var(--greenbg);color: var(--green);border: 
 <div><label id="lRet"></label><input id="dRet" type="date"></div>
 </div>
 <button class="add" id="dAdd" style="width:100%"></button>
-</div>
-</div>
-
-<div class="tab" id="tab-life">
-<div class="card">
-<p class="arch-title" id="lifeTitle"></p>
-<input id="lifeInc" type="number" inputmode="numeric">
-<input id="lifeHrs" type="number" inputmode="numeric">
-<div class="lifebig" id="lifeRate"></div>
-</div>
-<div class="card">
-<p class="arch-title" id="lifeCalcTitle"></p>
-<input id="lifeAmt" type="number" inputmode="numeric">
-<div class="lifebig" id="lifeRes"></div>
-</div>
-<div class="card">
-<p class="arch-title" id="lifeMonthTitle"></p>
-<div class="lifebig" id="lifeMonth"></div>
 </div>
 </div>
 
@@ -273,7 +237,6 @@ button.wide {width: 100%;background: var(--greenbg);color: var(--green);border: 
 <button data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span id="nHome"></span></button>
 <button data-t="fin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.8 3 2 3 .8 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5M12 6v2M12 16v2"/></svg><span id="nFin"></span></button>
 <button data-t="debts"><svg viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h11M16 14h4"/></svg><span id="nDebts"></span></button>
-<button data-t="life"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg><span id="nLife"></span></button>
 <button data-t="prof"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg><span id="nProf"></span></button>
 </div>
 
@@ -321,29 +284,13 @@ soundOff: 'Выкл',
 share: '📤 Поделиться сайтом',
 aboutTitle: 'О Приложении',
 aboutRow: 'ℹ️ О приложении',
-nLife: 'Жизнь',
-lifeTitle: '⏳ Цена твоего часа',
-lifeInc: 'Доход в месяц, ₸',
-lifeHrs: 'Часов работы в месяц',
-lifeHour: 'Твой час',
-lifeNeed: 'Введи доход и часы работы',
-lifeCalcTitle: '🧮 Сколько жизни стоит покупка',
-lifeAmt: 'Сумма покупки, ₸',
-lifeMonthTitle: '📅 Потрачено в этом месяце',
-lifeH: 'ч',
-lifeMin: 'мин',
-lifeD: 'раб. дн.',
 howRow: '📖 Как пользоваться',
 howTitle: 'Как пользоваться',
-how: [["Главная", "Введите сумму, выберите категорию и нажмите «Добавить». Чтобы удалить трату, нажмите «Удалить» в её строке."], ["Лимит", "Впишите лимит на месяц и нажмите «Сохранить». Полоска покажет остаток, а когда денег станет мало, приложение предупредит."], ["Финансы", "Здесь траты за месяц и всего, архив по месяцам, а также курсы валют, криптовалюты и металлов."], ["Долги", "Выберите «Мне должны» или «Я должен», нажмите «+ Добавить долг» и укажите имя, сумму и даты. Кнопка «Вернул» или «Отдал» удаляет запись."], ["Жизнь", "Один раз впишите доход и часы работы в месяц, и приложение покажет цену вашего часа. Введите сумму покупки, и увидите, сколько часов жизни она стоит."],
+how: [["Главная", "Введите сумму, выберите категорию и нажмите «Добавить». Чтобы удалить трату, нажмите «Удалить» в её строке."], ["Лимит", "Впишите лимит на месяц и нажмите «Сохранить». Полоска покажет остаток, а когда денег станет мало, приложение предупредит."], ["Финансы", "Здесь траты за месяц и всего, а также архив по месяцам."], ["Долги", "Выберите «Мне должны» или «Я должен», нажмите «+ Добавить долг» и укажите имя, сумму и даты. Кнопка «Вернул» или «Отдал» удаляет запись."],
 ["Профиль", "Язык, звук и кнопка «Поделиться сайтом». Чтобы перенести данные на другой телефон, сохраните копию и восстановите её из файла."], ["Совет", "iPhone (Safari): «Поделиться» → «На экран Домой». Android (Chrome): меню ⋮ → «Добавить на главный экран»."]],
 devLbl: 'Разработчик',
 devName: 'Дуйсембаев Ернат',
 devAv: 'ДЕ',
-rateTitle: 'Курсы',
-rSec: { cur: 'Валюты', crypto: 'Крипто', metal: 'Металлы' },
-rUnit: '/г',
-rName: { usd: 'Доллар США', eur: 'Евро', rub: 'Российский рубль', cny: 'Китайский юань', au: 'Золото', ag: 'Серебро', pt: 'Платина', pd: 'Палладий' },
 about1: 'Приложение создано для себя, но некоторым людям оно очень понравилось, поэтому я сделал его публичным.',
 about2: 'Сайт создан с помощью Claude.',
 shareText: 'Расход Альпина — удобный учёт расходов, лимитов и долгов',
@@ -414,29 +361,13 @@ soundOff: 'Өшірулі',
 share: '📤 Сайтпен бөлісу',
 aboutTitle: 'Қосымша туралы',
 aboutRow: 'ℹ️ Қосымша туралы',
-nLife: 'Өмір',
-lifeTitle: '⏳ Бір сағатыңның құны',
-lifeInc: 'Айлық табыс, ₸',
-lifeHrs: 'Айына жұмыс сағаты',
-lifeHour: 'Сағатың',
-lifeNeed: 'Табыс пен сағатты жазыңыз',
-lifeCalcTitle: '🧮 Сатып алу өмірден қанша алады',
-lifeAmt: 'Сатып алу сомасы, ₸',
-lifeMonthTitle: '📅 Осы айда жұмсалды',
-lifeH: 'сағ',
-lifeMin: 'мин',
-lifeD: 'жұм. күн',
 howRow: '📖 Қалай қолдану',
 howTitle: 'Қалай қолдану',
-how: [["Басты", "Соманы енгізіп, санатты таңдаңыз да «Қосу» басыңыз. Жою үшін жолдағы «Жою» батырмасын басыңыз."], ["Лимит", "Айлық лимитті жазып, «Сақтау» басыңыз. Жолақ қалдықты көрсетеді, ақша аз қалса ескертеді."], ["Қаржы", "Айдағы және жалпы шығын, айлар архиві, валюта, крипто және металл бағамдары."], ["Қарыз", "«Маған қарыз» немесе «Мен қарызбын» таңдап, «+ Қарыз қосу» басыңыз да, аты, сомасы мен күндерін жазыңыз. «Қайтарды» жазбаны жояды."], ["Өмір", "Табыс пен айлық жұмыс сағатын бір рет жазыңыз, қосымша сағатыңның құнын көрсетеді. Сатып алу сомасын енгізсеңіз, ол өміріңнің қанша сағатын алатынын көресіз."],
+how: [["Басты", "Соманы енгізіп, санатты таңдаңыз да «Қосу» басыңыз. Жою үшін жолдағы «Жою» батырмасын басыңыз."], ["Лимит", "Айлық лимитті жазып, «Сақтау» басыңыз. Жолақ қалдықты көрсетеді, ақша аз қалса ескертеді."], ["Қаржы", "Айдағы және жалпы шығын, айлар бойынша архив."], ["Қарыз", "«Маған қарыз» немесе «Мен қарызбын» таңдап, «+ Қарыз қосу» басыңыз да, аты, сомасы мен күндерін жазыңыз. «Қайтарды» жазбаны жояды."],
 ["Профиль", "Тіл, дыбыс және сайтпен бөлісу. Басқа телефонға көшіру үшін көшірмені сақтап, файлдан қалпына келтіріңіз."], ["Кеңес", "iPhone (Safari): «Бөлісу» → «Басты экранға қосу». Android (Chrome): ⋮ мәзірі → «Басты экранға қосу»."]],
 devLbl: 'Әзірлеуші',
 devName: 'Дуйсембаев Ернат',
 devAv: 'ДЕ',
-rateTitle: 'Бағамдар',
-rSec: { cur: 'Валюта', crypto: 'Крипто', metal: 'Металдар' },
-rUnit: '/г',
-rName: { usd: 'АҚШ доллары', eur: 'Еуро', rub: 'Ресей рублі', cny: 'Қытай юані', au: 'Алтын', ag: 'Күміс', pt: 'Платина', pd: 'Палладий' },
 about1: 'Қосымша өзіме арнап жасалған, бірақ кейбір адамдарға өте ұнады, сондықтан оны жария еттім.',
 about2: 'Сайт Claude көмегімен жасалды.',
 shareText: 'Расход Альпина — шығындарды, лимитті және қарызды есептеу',
@@ -507,29 +438,13 @@ soundOff: '关',
 share: '📤 分享网站',
 aboutTitle: '关于应用',
 aboutRow: 'ℹ️ 关于应用',
-nLife: '人生',
-lifeTitle: '⏳ 你的一小时价值',
-lifeInc: '月收入，₸',
-lifeHrs: '每月工作小时数',
-lifeHour: '你的一小时',
-lifeNeed: '请填写收入和工时',
-lifeCalcTitle: '🧮 这笔消费值多少生命',
-lifeAmt: '消费金额，₸',
-lifeMonthTitle: '📅 本月已花费',
-lifeH: '小时',
-lifeMin: '分钟',
-lifeD: '个工作日',
 howRow: '📖 使用说明',
 howTitle: '使用说明',
-how: [["首页", "输入金额，选择类别，点“添加”。要删除，点该行的“删除”。"], ["限额", "输入每月限额并点“保存”。进度条显示剩余额度，快用完时会提醒。"], ["财务", "查看本月和总支出、按月归档，以及汇率、加密货币和金属价格。"], ["欠款", "选择“别人欠我”或“我欠别人”，点“+ 添加欠款”，填写姓名、金额和日期。点“已还”会删除记录。"], ["人生", "一次性填写月收入和每月工时，就能看到你一小时的价值。输入消费金额，即可知道它花掉多少小时的生命。"],
+how: [["首页", "输入金额，选择类别，点“添加”。要删除，点该行的“删除”。"], ["限额", "输入每月限额并点“保存”。进度条显示剩余额度，快用完时会提醒。"], ["财务", "查看本月和总支出，以及按月归档。"], ["欠款", "选择“别人欠我”或“我欠别人”，点“+ 添加欠款”，填写姓名、金额和日期。点“已还”会删除记录。"],
 ["我的", "可切换语言、开关声音、分享网站。换手机时先保存备份，再从文件恢复。"], ["提示", "iPhone（Safari）：分享 → “添加到主屏幕”。Android（Chrome）：菜单 ⋮ → “添加到主屏幕”。"]],
 devLbl: '开发者',
 devName: 'Duisembayev Yernat',
 devAv: 'DY',
-rateTitle: '汇率',
-rSec: { cur: '货币', crypto: '加密货币', metal: '金属' },
-rUnit: '/克',
-rName: { usd: '美元', eur: '欧元', rub: '俄罗斯卢布', cny: '人民币', au: '黄金', ag: '白银', pt: '铂金', pd: '钯金' },
 about1: '这个应用最初是为自己做的，但有些人非常喜欢，所以我把它公开了。',
 about2: '本网站由 Claude 协助制作。',
 shareText: 'Расход Альпина — 支出、限额和欠款记账',
@@ -769,13 +684,6 @@ function setText() {
   $('devAv').textContent = t.devAv;
   $('aboutRow').textContent = t.aboutRow;
   $('howRow').textContent = t.howRow;
-  $('nLife').textContent = t.nLife;
-  $('lifeTitle').textContent = t.lifeTitle;
-  $('lifeInc').placeholder = t.lifeInc;
-  $('lifeHrs').placeholder = t.lifeHrs;
-  $('lifeCalcTitle').textContent = t.lifeCalcTitle;
-  $('lifeAmt').placeholder = t.lifeAmt;
-  $('lifeMonthTitle').textContent = t.lifeMonthTitle;
   $('howTitle').textContent = t.howTitle;
   const hb = $('howBody'); hb.innerHTML = '';
   t.how.forEach((x, i) => {
@@ -809,79 +717,6 @@ function setText() {
   });
   sel.value = cur;
 }
-
-const RATES = [
-  { s: 'cur', code: 'USD / KZT', n: 'usd', ic: '🇺🇸', v: 451.30, d: 2 },
-  { s: 'cur', code: 'EUR / KZT', n: 'eur', ic: '🇪🇺', v: 504.85, d: 2 },
-  { s: 'cur', code: 'RUB / KZT', n: 'rub', ic: '🇷🇺', v: 5.59, d: 2 },
-  { s: 'cur', code: 'CNY / KZT', n: 'cny', ic: '🇨🇳', v: 67.52, d: 2 },
-  { s: 'crypto', code: 'Bitcoin', sub: 'BTC', ic: '₿', bg: '#5b4bd6', fg: '#fff', v: 36479143.46, d: 2, ch: '+1,01%' },
-  { s: 'metal', n: 'au', ic: 'Au', bg: '#3a2a12', fg: '#e0a040', v: 58397, d: 0, u: 1 },
-  { s: 'metal', n: 'ag', ic: 'Ag', bg: '#2e3135', fg: '#b9bec4', v: 784, d: 0, u: 1 },
-  { s: 'metal', n: 'pt', ic: 'Pt', bg: '#12383c', fg: '#3cc4d0', v: 22065, d: 0, u: 1 },
-  { s: 'metal', n: 'pd', ic: 'Pd', bg: '#2a2250', fg: '#9a86ff', v: 15260, d: 0, u: 1 }
-];
-function fmtR(v, d) {
-  const p = v.toFixed(d).split('.');
-  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-  return p.join(',');
-}
-function renderRates() {
-  const t = T[lang], box = $('rates');
-  $('rateTitle').textContent = t.rateTitle;
-  box.innerHTML = '';
-  let last = '';
-  RATES.forEach(r => {
-    if (r.s !== last) {
-      last = r.s;
-      const h = document.createElement('div'); h.className = 'rt-sec'; h.textContent = t.rSec[r.s];
-      box.appendChild(h);
-    }
-    const row = document.createElement('div'); row.className = 'rt-row';
-    const ic = document.createElement('div'); ic.className = 'rt-ic';
-    if (r.s === 'cur') {
-      const fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = r.ic;
-      fl.style.animationDelay = (RATES.indexOf(r) * -0.5) + 's';
-      ic.appendChild(fl);
-    } else ic.textContent = r.ic;
-    if (r.bg) { ic.style.background = r.bg; ic.style.color = r.fg; }
-    const mid = document.createElement('div'); mid.className = 'rt-mid';
-    const b = document.createElement('b'); b.textContent = r.code || t.rName[r.n];
-    mid.appendChild(b);
-    const sub = r.sub || (r.code ? t.rName[r.n] : '');
-    if (sub) { const sp = document.createElement('span'); sp.textContent = sub; mid.appendChild(sp); }
-    const v = document.createElement('div'); v.className = 'rt-v';
-    v.appendChild(document.createTextNode(fmtR(r.v, r.d) + ' ₸' + (r.u ? t.rUnit : '')));
-    if (r.ch) { const i = document.createElement('i'); i.textContent = r.ch; v.appendChild(i); }
-    row.appendChild(ic); row.appendChild(mid); row.appendChild(v);
-    box.appendChild(row);
-  });
-}
-
-function lifeRate() {
-  const inc = Number(lsGet('life_inc')) || 0, hrs = Number(lsGet('life_hrs')) || 0;
-  return inc > 0 && hrs > 0 ? inc / hrs : 0;
-}
-function fmtH(h) {
-  const t = T[lang];
-  if (h < 1) return Math.max(1, Math.round(h * 60)) + ' ' + t.lifeMin;
-  return h.toFixed(1).replace('.', ',') + ' ' + t.lifeH;
-}
-function fmtLife(h) {
-  return fmtH(h) + ' · ' + (h / 8).toFixed(1).replace('.', ',') + ' ' + T[lang].lifeD;
-}
-function renderLife() {
-  const t = T[lang], rate = lifeRate();
-  $('lifeRate').textContent = rate ? t.lifeHour + ': ' + fmt(rate) : t.lifeNeed;
-  const v = Number($('lifeAmt').value);
-  $('lifeRes').textContent = rate && v > 0 ? fmtLife(v / rate) : '';
-  $('lifeMonth').textContent = rate ? fmtLife(monthSpent() / rate) : t.lifeNeed;
-}
-$('lifeInc').value = lsGet('life_inc') || '';
-$('lifeHrs').value = lsGet('life_hrs') || '';
-$('lifeInc').oninput = () => { lsSet('life_inc', $('lifeInc').value); renderLife(); };
-$('lifeHrs').oninput = () => { lsSet('life_hrs', $('lifeHrs').value); renderLife(); };
-$('lifeAmt').oninput = renderLife;
 
 function renderDebts() {
   const t = T[lang], all = loadD(), box = $('debts'), today = todayStr(), tn = dayNum(today), o = dmode === 'owe';
@@ -971,8 +806,6 @@ function render() {
   });
   renderLimit();
   renderDebts();
-  renderRates();
-  renderLife();
 }
 
 function addExpense(a) {
@@ -1115,136 +948,6 @@ try { setText(); } catch (e) { showErr('setText: ' + e.message); }
 try { render(); } catch (e) { showErr('render: ' + e.message); }
 showTab(lsGet('tab') || 'home');
 tick(); setInterval(tick, 1000);
-</script>
-<script>
-/* Напоминание в 19:00 + звук как в Kaspi. Подключается одной строкой перед </body> */
-(function () {
-  var SND = 'data:audio/mpeg;base64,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MhiAtSv9Cjrftd/6f16f/r0X3Ev+7tUQK+CSm0poy7HoP9Ii4B+krDFG+CxZAkYn49B2ZyvcUNxcu3+WvuMay5jmSKVxjt5C4V9JP4D/+1LExIOK/KkeLSS2QU6SI4G3mTAuwkUVh1o5qyCE36ff/+yn7tn/9YAnSW1wOolJAAwi6k5Zy2oFIGBrImpLEkTks0FeTgoSASiQCFEkkUfnaa9Y+cG8xsK1S4o0hwVe4J3p5GFIud66JMxLWI0/////pRASWKKaTcDMjMwZxFW0FYuWfLPw72D50iLKfiVdU1vRIMjir6yQG1HlMGDjekIvCE9a1KkPxbd78qFqZp0wvUBigyqoMJbE2ClFqa0TB2dRNY9o6wUFJVl6RtmUHf/7UsTMg4qAkxoMaSXBShQjjZYNOIUgZgzMGUlUBS1Ixk5KpN/qqv3RxScK+6JaywMTo0+sYqvt5OQrJQEkp7NF3isd3oYyuWSwnqdFVtfR8lZmMnUkMzyy8Hxz9qQgk3fklQBkAGOOAqqlqJjX2DCuGQZq1WM0NTY16tU1JqsO1f2bZVVVjMyrxvO05sLIotXfDtmfU+UTrI93mZnDqYiRRbXkiRpyMEqrZ/5pHJk2nnP97TldnNIkbBSKOVpqJ+akzMq7NVUozNQqyXXDoaAR//tSxNcACUSPJ0ewZ8EqkWJE8wl66QIhaPA7yYfYmgo9l/////////6KiKn//T/7GKGBlFG3NGRUFQWB0HQcEZIbMkwpIix1ScLWVOFl1J5uequG5KMkxZ8FhcVFRUVFv/rFOLCusUbULExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+1LE6oAH7BMRQowggauwnySxjAGqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7UsTzAw2RiOKhmH7BWaQRyLEmOKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
-  var HOUR = 19;
-  var S = {
-    ru: { row: '🔔 Напоминание в 19:00', on: 'Вкл', off: 'Выкл', cal: '📅 Добавить в календарь (надёжнее)',
-      title: 'Пора записать расходы', body: 'Запиши, сколько потратил сегодня.', ok: 'Хорошо',
-      deny: 'Уведомления запрещены в настройках телефона. Напоминание будет показываться внутри приложения.' },
-    kk: { row: '🔔 Сағат 19:00 еске салу', on: 'Қосулы', off: 'Өшірулі', cal: '📅 Күнтізбеге қосу (сенімдірек)',
-      title: 'Шығындарды жазатын уақыт', body: 'Бүгін қанша жұмсағаныңды жаз.', ok: 'Жақсы',
-      deny: 'Хабарландыру телефон баптауларында тыйым салынған. Еске салу қосымша ішінде көрсетіледі.' },
-    zh: { row: '🔔 19:00 提醒', on: '开', off: '关', cal: '📅 添加到日历（更可靠）',
-      title: '该记账了', body: '记下今天花了多少钱。', ok: '好的',
-      deny: '手机设置中已禁止通知，提醒将在应用内显示。' }
-  };
-  function tx() { return S[lang] || S.ru; }
-
-  var audio = new Audio(SND);
-  audio.preload = 'auto';
-  var unlocked = false;
-  document.addEventListener('pointerdown', function () {
-    if (unlocked) return;
-    unlocked = true;
-    try {
-      audio.muted = true;
-      var p = audio.play();
-      var done = function () { audio.pause(); audio.currentTime = 0; audio.muted = false; };
-      if (p && p.then) p.then(done).catch(function () { audio.muted = false; }); else done();
-    } catch (e) {}
-  }, { once: true, capture: true });
-
-  function playK() {
-    if (!soundOn) return;
-    try { audio.currentTime = 0; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-  }
-
-  /* --- UI в профиле --- */
-  var card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = '<button class="prow" id="remBtn"><span id="remRow"></span><span id="remState"></span></button>' +
-    '<button class="gray" id="remCal" style="width:100%;margin-top:10px"></button>';
-  var anchor = $('soundBtn').closest('.card');
-  anchor.parentNode.insertBefore(card, anchor.nextSibling);
-
-  /* --- окно напоминания --- */
-  var modal = document.createElement('div');
-  modal.className = 'modal';
-  modal.innerHTML = '<div class="modalbox"><h3 id="remMT"></h3><p id="remMB"></p><button class="ok" id="remMOk"></button></div>';
-  document.body.appendChild(modal);
-  function closeM() { modal.classList.remove('open'); }
-  $('remMOk').onclick = closeM;
-  modal.onclick = function (e) { if (e.target === modal) closeM(); };
-
-  function isOn() { return lsGet('rem') === 'on'; }
-  function paint() {
-    var t = tx();
-    $('remRow').textContent = t.row;
-    $('remState').textContent = isOn() ? t.on : t.off;
-    $('remCal').textContent = t.cal;
-  }
-
-  function fire() {
-    var t = tx();
-    lsSet('rem_last', todayStr());
-    playK();
-    try {
-      if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
-        new Notification(t.title, { body: t.body });
-      }
-    } catch (e) {}
-    $('remMT').textContent = '🔔 ' + t.title;
-    $('remMB').textContent = t.body;
-    $('remMOk').textContent = t.ok;
-    modal.classList.add('open');
-  }
-
-  function check() {
-    if (!isOn()) return;
-    if (new Date().getHours() < HOUR) return;
-    if (lsGet('rem_last') === todayStr()) return;
-    fire();
-  }
-
-  $('remBtn').onclick = function () {
-    if (isOn()) { lsSet('rem', 'off'); paint(); return; }
-    lsSet('rem', 'on');
-    if (new Date().getHours() >= HOUR) lsSet('rem_last', todayStr());
-    paint();
-    playK();
-    try {
-      if ('Notification' in window && Notification.permission === 'default') {
-        var r = Notification.requestPermission();
-        if (r && r.then) r.then(function (p) { if (p === 'denied') alert(tx().deny); });
-      } else if ('Notification' in window && Notification.permission === 'denied') {
-        alert(tx().deny);
-      }
-    } catch (e) {}
-  };
-
-  /* --- календарь: ежедневное событие 19:00 со сигналом --- */
-  $('remCal').onclick = function () {
-    var t = tx(), d = new Date();
-    if (d.getHours() >= HOUR) d.setDate(d.getDate() + 1);
-    var p = function (n) { return ('0' + n).slice(-2); };
-    var st = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + 'T' + p(HOUR) + '0000';
-    var n = new Date();
-    var stamp = n.getUTCFullYear() + p(n.getUTCMonth() + 1) + p(n.getUTCDate()) + 'T' + p(n.getUTCHours()) + p(n.getUTCMinutes()) + p(n.getUTCSeconds()) + 'Z';
-    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Rashod Alpin//RU', 'BEGIN:VEVENT',
-      'UID:rashod-alpin-daily-19@local', 'DTSTAMP:' + stamp, 'DTSTART:' + st, 'DURATION:PT15M',
-      'RRULE:FREQ=DAILY', 'SUMMARY:' + t.title, 'DESCRIPTION:' + t.body,
-      'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t.title, 'END:VALARM',
-      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    a.download = 'rashod-19.ics';
-    document.body.appendChild(a); a.click(); a.remove();
-  };
-
-  /* обновлять подписи при смене языка */
-  var _setText = setText;
-  setText = function () { _setText.apply(this, arguments); paint(); };
-
-  paint();
-  check();
-  setInterval(check, 20000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
-})();
-
 </script>
 </body>
 </html>
