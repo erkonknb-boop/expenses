@@ -107,6 +107,20 @@ button.wide {width: 100%;background: var(--greenbg);color: var(--green);border: 
 .step .num {width: 28px;height: 28px;border-radius: 50%;background: var(--greenbg);color: var(--green);font-weight: 800;font-size: 14px;display: flex;align-items: center;justify-content: center;flex: none;}
 .step b {display: block;font-size: 15px;color: #fff;margin-bottom: 2px;}
 .step span {font-size: 14px;line-height: 1.45;color: rgba(255,255,255,.75);}
+.pie-seg {display: flex;background: var(--card2);border: 1px solid var(--line);border-radius: 18px;padding: 4px;margin-bottom: 14px;}
+.pie-seg button {flex: 1;background: transparent;color: var(--mut);border-radius: 14px;font-size: 14px;padding: 9px 6px;}
+.pie-seg button.on {background: var(--green);color: #08140c;}
+.pie-wrap {display: flex;justify-content: center;margin: 4px 0 14px;}
+.pie-wrap svg {width: 220px;height: 220px;max-width: 100%;}
+.pie-center {font-size: 13px;fill: #9a9aa0;text-anchor: middle;}
+.pie-center-v {font-size: 17px;font-weight: 800;fill: #fff;text-anchor: middle;}
+.leg-row {display: flex;align-items: center;gap: 10px;padding: 11px 2px;border-bottom: 1px solid var(--line);font-size: 15px;}
+.leg-row:last-child {border-bottom: 0;}
+.leg-dot {width: 12px;height: 12px;border-radius: 50%;flex: none;}
+.leg-name {flex: 1;min-width: 0;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
+.leg-pct {color: var(--mut);font-size: 13px;min-width: 42px;text-align: right;}
+.leg-sum {font-weight: 700;white-space: nowrap;font-variant-numeric: tabular-nums;}
+.pie-empty {text-align: center;color: var(--mut);padding: 24px 0;font-size: 15px;}
 .tab {display: none;}
 .tab.active {display: block;}
 .nav {position: fixed;left: 14px;right: 14px;bottom: calc(12px + env(safe-area-inset-bottom));background: rgba(28,28,30,.92);-webkit-backdrop-filter: blur(20px);backdrop-filter: blur(20px);border: 1px solid var(--line);border-radius: 32px;display: flex;padding: 6px;z-index: 50;}
@@ -165,6 +179,12 @@ button.wide {width: 100%;background: var(--greenbg);color: var(--green);border: 
 <div class="card">
 <div class="month" id="month" style="margin-top:0"></div>
 <div class="total" id="total"></div>
+</div>
+<div class="card">
+<p class="arch-title" id="pieTitle"></p>
+<div class="pie-seg" id="pieSeg"><button data-p="month" id="pieMonthBtn"></button><button data-p="all" id="pieAllBtn"></button></div>
+<div class="pie-wrap" id="pieWrap"></div>
+<div id="pieLegend"></div>
 </div>
 <div class="card">
 <p class="arch-title" id="archTitle"></p>
@@ -304,6 +324,7 @@ sum: 'Сумма',
 total: 'Итого',
 month: 'За месяц',
 archive: 'Архив по месяцам',
+pieTitle: 'Куда уходят деньги', pieMonth: 'За месяц', pieAll: 'За всё время', pieEmpty: 'Пока нет трат',
 del: 'Удалить',
 confirm: 'Удалить эту трату?',
 exp: 'Сохранить копию',
@@ -381,6 +402,7 @@ sum: 'Сома',
 total: 'Жалпы',
 month: 'Айға',
 archive: 'Айлар бойынша архив',
+pieTitle: 'Ақша қайда кетеді', pieMonth: 'Айға', pieAll: 'Барлық уақыт', pieEmpty: 'Әзірге шығын жоқ',
 del: 'Жою',
 confirm: 'Жоя саласыз ба?',
 exp: 'Көшірмені сақтау',
@@ -458,6 +480,7 @@ sum: '金额',
 total: '合计',
 month: '本月',
 archive: '按月归档',
+pieTitle: '钱花在哪里', pieMonth: '本月', pieAll: '全部', pieEmpty: '暂无支出',
 del: '删除',
 confirm: '删除？',
 exp: '保存备份',
@@ -769,6 +792,86 @@ function renderDebts() {
   $('sOweS').textContent = n2 + ' ' + t.dPpl;
 }
 
+const PIE_COLORS = ['#68d18a','#8b7cf6','#ff9f5a','#4fc3f7','#ff6b6b','#f7c948','#e879b9','#5ee0c1','#a3e635','#fb7185','#60a5fa','#c084fc','#fbbf24','#34d399','#f97316','#38bdf8','#f472b6','#94a3b8','#2dd4bf','#facc15','#9a9aa0'];
+let pieMode = lsGet('pieMode') === 'all' ? 'all' : 'month';
+function renderPie(list) {
+  const t = T[lang], now = new Date();
+  $('pieTitle').textContent = t.pieTitle;
+  $('pieMonthBtn').textContent = t.pieMonth;
+  $('pieAllBtn').textContent = t.pieAll;
+  document.querySelectorAll('#pieSeg button').forEach(b => b.classList.toggle('on', b.dataset.p === pieMode));
+  const sums = {};
+  let sum = 0;
+  list.forEach(e => {
+    if (pieMode === 'month') {
+      const d = new Date(e.ts);
+      if (d.getFullYear() !== now.getFullYear() || d.getMonth() !== now.getMonth()) return;
+    }
+    sums[e.cat] = (sums[e.cat] || 0) + e.amount;
+    sum += e.amount;
+  });
+  const items = Object.keys(sums).map(c => ({ cat: c, v: sums[c] })).sort((a, b) => b.v - a.v);
+  const wrap = $('pieWrap'), leg = $('pieLegend');
+  wrap.innerHTML = ''; leg.innerHTML = '';
+  if (!items.length || sum <= 0) {
+    const em = document.createElement('div'); em.className = 'pie-empty'; em.textContent = t.pieEmpty;
+    leg.appendChild(em);
+    return;
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 200 200');
+  const R = 80, r = 50, cx = 100, cy = 100;
+  let ang = -Math.PI / 2;
+  items.forEach((it, i) => {
+    const color = PIE_COLORS[CATS.indexOf(it.cat) % PIE_COLORS.length];
+    it.color = color;
+    const frac = it.v / sum;
+    let path;
+    if (items.length === 1) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', (R + r) / 2);
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', color); c.setAttribute('stroke-width', R - r);
+      svg.appendChild(c);
+      return;
+    }
+    const a2 = ang + frac * 2 * Math.PI;
+    const large = frac > 0.5 ? 1 : 0;
+    const x1 = cx + R * Math.cos(ang), y1 = cy + R * Math.sin(ang);
+    const x2 = cx + R * Math.cos(a2), y2 = cy + R * Math.sin(a2);
+    const x3 = cx + r * Math.cos(a2), y3 = cy + r * Math.sin(a2);
+    const x4 = cx + r * Math.cos(ang), y4 = cy + r * Math.sin(ang);
+    path = 'M' + x1 + ' ' + y1 + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + x2 + ' ' + y2 + ' L' + x3 + ' ' + y3 + ' A' + r + ' ' + r + ' 0 ' + large + ' 0 ' + x4 + ' ' + y4 + ' Z';
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', path); p.setAttribute('fill', color);
+    p.setAttribute('stroke', '#1c1c1e'); p.setAttribute('stroke-width', '2');
+    svg.appendChild(p);
+    ang = a2;
+  });
+  const t1 = document.createElementNS(NS, 'text');
+  t1.setAttribute('x', cx); t1.setAttribute('y', cy - 4); t1.setAttribute('class', 'pie-center');
+  t1.textContent = pieMode === 'month' ? t.pieMonth : t.pieAll;
+  const t2 = document.createElementNS(NS, 'text');
+  t2.setAttribute('x', cx); t2.setAttribute('y', cy + 16); t2.setAttribute('class', 'pie-center-v');
+  t2.textContent = fmt(sum);
+  svg.appendChild(t1); svg.appendChild(t2);
+  wrap.appendChild(svg);
+  items.forEach(it => {
+    const row = document.createElement('div'); row.className = 'leg-row';
+    const dot = document.createElement('span'); dot.className = 'leg-dot'; dot.style.background = it.color;
+    const nm = document.createElement('span'); nm.className = 'leg-name'; nm.textContent = ICONS[it.cat] + ' ' + t.cats[it.cat];
+    const pc = document.createElement('span'); pc.className = 'leg-pct';
+    const pct = it.v / sum * 100;
+    pc.textContent = (pct < 1 ? '<1' : Math.round(pct)) + '%';
+    const sm = document.createElement('span'); sm.className = 'leg-sum'; sm.textContent = fmt(it.v);
+    [dot, nm, pc, sm].forEach(x => row.appendChild(x));
+    leg.appendChild(row);
+  });
+}
+document.querySelectorAll('#pieSeg button').forEach(b => {
+  b.onclick = () => { pieMode = b.dataset.p; lsSet('pieMode', pieMode); render(); };
+});
+
 function render() {
   const t = T[lang], list = load().sort((a, b) => b.ts - a.ts);
   const body = $('rows');
@@ -804,6 +907,7 @@ function render() {
     const b = document.createElement('b'); b.textContent = fmt(months[k]);
     r.appendChild(s); r.appendChild(b); arch.appendChild(r);
   });
+  renderPie(list);
   renderLimit();
   renderDebts();
 }
